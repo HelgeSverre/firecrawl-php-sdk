@@ -1,0 +1,11 @@
+services:
+  runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+    environment:
+      - FIRECRAWL_API_KEY=${FIRECRAWL_API_KEY:-}
+      - PCOV_ENABLED=1
+    command: vendor/bin/pest
