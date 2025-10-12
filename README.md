@@ -3,7 +3,6 @@
 Modern PHP SDK for the [Firecrawl](https://firecrawl.dev) API - Web scraping and crawling service.
 
 [![PHP Version](https://img.shields.io/badge/PHP-8.3+-blue.svg)](https://php.net)
-[![Tests](https://img.shields.io/badge/tests-176%20passing-brightgreen.svg)](https://github.com/helgesverre/firecrawl-php-sdk)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ## Installation
@@ -49,10 +48,10 @@ $client = new FirecrawlClient();
 // Option 3: Full configuration
 $client = new FirecrawlClient(
     apiKey: 'fc-...',
-    apiUrl: 'https://api.firecrawl.dev',  // Optional
+    apiUrl: 'https://api.firecrawl.dev',  // Optional, default 'https://api.firecrawl.dev/'
     timeoutMs: 90000,                      // Optional, default 60000
-    maxRetries: 3,                         // Optional, default 3
-    backoffFactor: 0.5                     // Optional, default 0.5
+    maxRetries: 5,                         // Optional, default 3
+    backoffFactor: 1.0                     // Optional, default 0.5
 );
 ```
 
@@ -82,9 +81,7 @@ use HelgeSverre\Firecrawl\Enums\Format;
 
 $options = new ScrapeOptions(
     formats: [Format::Markdown, Format::Html, Format::Links],
-    onlyMainContent: true,
-    timeout: 30000,
-    mobile: false
+    onlyMainContent: true
 );
 
 $document = $client->scrape('https://example.com', $options);
@@ -100,7 +97,6 @@ use HelgeSverre\Firecrawl\Enums\ProxyType;
 $options = ScrapeOptionsBuilder::create()
     ->formats([Format::Markdown, Format::Screenshot])
     ->onlyMainContent(true)
-    ->timeout(30000)
     ->mobile(true)
     ->proxy(ProxyType::Stealth)
     ->blockAds(true)
@@ -176,8 +172,8 @@ $options = new CrawlOptions(
 $job = $client->crawl(
     url: 'https://example.com',
     options: $options,
-    pollInterval: 2,  // Check every 2 seconds
-    timeout: 600      // Max 10 minutes
+    pollInterval: 2,  // Check every 2 seconds (default)
+    timeout: 600      // Max 10 minutes (default is 300 seconds/5 minutes)
 );
 
 echo "Crawl completed! Found {$job->total} pages.\n";
@@ -238,8 +234,8 @@ echo "Batch scrape started: {$response->id}\n";
 $job = $client->batchScrape(
     urls: $urls,
     options: $batchOptions,
-    pollInterval: 3,
-    timeout: 300
+    pollInterval: 2,  // Check every 2 seconds (default)
+    timeout: 300      // Max 5 minutes (default)
 );
 
 echo "Batch completed: {$job->completed}/{$job->total}\n";
@@ -255,10 +251,7 @@ use HelgeSverre\Firecrawl\DTO\MapOptions;
 use HelgeSverre\Firecrawl\Enums\SitemapMode;
 
 $options = new MapOptions(
-    search: 'documentation',
-    sitemap: SitemapMode::Include,
-    includeSubdomains: true,
-    limit: 5000
+    search: 'documentation'
 );
 
 $result = $client->map('https://example.com', $options);
@@ -287,7 +280,7 @@ $response = $client->startExtract([
 
 // Or use the blocking version
 $result = $client->extract(
-    args: [
+    options: [
         'urls' => ['https://example.com/article'],
         'schema' => [
             'type' => 'object',
@@ -298,8 +291,8 @@ $result = $client->extract(
             ],
         ],
     ],
-    pollInterval: 2,
-    timeout: 120
+    pollInterval: 2,  // Check every 2 seconds (default)
+    timeout: 120      // Max 2 minutes (default is 300 seconds/5 minutes)
 );
 
 print_r($result);
