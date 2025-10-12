@@ -1,0 +1,18 @@
+parameters:
+    level: 6
+    paths:
+        - src
+    excludePaths:
+        - vendor
+
+    # Good balance of strict rules without being overly pedantic
+    checkPhpDocMissingReturn: true
+    checkTooWideReturnTypesInProtectedAndPublicMethods: true
+
+    # Uncomment to gradually increase strictness
+    # checkExplicitMixed: true
+    # reportMaybesInMethodSignatures: true
+    # reportStaticMethodSignatures: true
+
+# To analyze tests with Pest, install: composer require --dev pestphp/pest-plugin-arch
+# Then uncomment the paths: tests line above
