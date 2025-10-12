@@ -12,8 +12,8 @@ composer.lock
 .claude/
 
 # Testing & Code Quality
-.phpunit.result.cache
-.php-cs-fixer.cache
+coverage/
+.phpunit.cache/
 phpstan.neon
 
 # Build & Cache

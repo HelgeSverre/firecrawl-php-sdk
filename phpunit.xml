@@ -20,7 +20,7 @@
     </source>
     <coverage>
         <report>
-            <html outputDirectory="covserage"/>
+            <html outputDirectory="coverage"/>
             <text outputFile="coverage/coverage.txt"/>
         </report>
     </coverage>
