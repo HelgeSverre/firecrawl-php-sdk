@@ -2,8 +2,10 @@
 
 Modern PHP SDK for the [Firecrawl](https://firecrawl.dev) API - Web scraping and crawling service.
 
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/helgesverre/firecrawl-php-sdk.svg?style=flat-square)](https://packagist.org/packages/helgesverre/firecrawl-php-sdk)
 [![PHP Version](https://img.shields.io/badge/PHP-8.3+-blue.svg)](https://php.net)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Total Downloads](https://img.shields.io/packagist/dt/helgesverre/firecrawl-php-sdk.svg?style=flat-square)](https://packagist.org/packages/helgesverre/firecrawl-php-sdk)
 
 ## Installation
 
