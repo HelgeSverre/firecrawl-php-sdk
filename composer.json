@@ -1,7 +1,6 @@
 {
   "name": "helgesverre/firecrawl-php-sdk",
   "description": "PHP SDK for Firecrawl API - Web scraping and crawling service",
-  "version": "1.0.0",
   "type": "library",
   "license": "MIT",
   "keywords": [
@@ -27,19 +26,19 @@
   "require": {
     "php": "^8.3",
     "ext-json": "*",
-    "guzzlehttp/guzzle": "^7.8",
-    "laravel/pint": "^1.25"
+    "guzzlehttp/guzzle": "^7.8"
   },
   "require-dev": {
+    "laravel/pint": "^1.25",
     "mockery/mockery": "^1.6",
     "pestphp/pest": "^v4.1.2",
     "pestphp/pest-plugin-type-coverage": "^v4.0.2",
-    "phpstan/phpstan": "^2.1.31",
-    "symfony/var-dumper": "^7.0",
-    "vlucas/phpdotenv": "^5.6"
+    "phpstan/phpstan": "^2.1.31"
   },
   "suggest": {
-    "spatie/ray": "For enhanced debugging during development"
+    "spatie/ray": "For enhanced debugging during development",
+    "symfony/var-dumper": "For debugging and variable inspection",
+    "vlucas/phpdotenv": "For loading environment variables from .env files"
   },
   "autoload": {
     "psr-4": {
