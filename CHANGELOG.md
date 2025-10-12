@@ -20,10 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Browser automation actions support
 - Pagination support for crawl and batch jobs
 - Polling/waiter patterns for async operations
-- Complete documentation and examples
+- Comprehensive README with usage examples
 - PSR-12 compliant code
-- PHPStan max level static analysis configuration
-- PHP-CS-Fixer configuration
+- PHPStan level 6 static analysis
+- Laravel Pint code formatting
 
 #### API Methods
 
