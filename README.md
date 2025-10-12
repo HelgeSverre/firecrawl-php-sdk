@@ -6,23 +6,6 @@ Modern PHP SDK for the [Firecrawl](https://firecrawl.dev) API - Web scraping and
 [![Tests](https://img.shields.io/badge/tests-176%20passing-brightgreen.svg)](https://github.com/helgesverre/firecrawl-php-sdk)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Features
-
-- 🚀 Modern PHP 8.3+ with strict types
-- 🎯 Full Firecrawl v2 API coverage (28 methods)
-- 🏗️ Fluent builder patterns for complex options
-- 📦 Type-safe enums and DTOs
-- 🔄 Automatic pagination support
-- ⏱️ Async job polling with timeout handling
-- 🧪 Comprehensive test suite (176 tests, 436 assertions)
-- 🐳 Docker support for easy testing
-
-## Requirements
-
-- PHP 8.3 or higher (local)
-- Composer
-- Docker & Docker Compose (for containerized testing)
-
 ## Installation
 
 Install via Composer:
@@ -461,24 +444,6 @@ $options = new ScrapeOptions(
 $document = $client->scrape('https://example.com', $options);
 ```
 
-## Type Safety
-
-The SDK is fully typed with PHP 8.3+ features:
-
-```php
-use HelgeSverre\Firecrawl\Enums\Format;
-use HelgeSverre\Firecrawl\Enums\JobStatus;
-use HelgeSverre\Firecrawl\Enums\ProxyType;
-
-// Enums prevent typos and provide IDE autocompletion
-$formats = [Format::Markdown, Format::Html];
-$proxy = ProxyType::Stealth;
-
-// Readonly DTOs ensure immutability
-$document = $client->scrape('https://example.com');
-// $document->markdown = 'test'; // Error: Cannot modify readonly property
-```
-
 ## Testing
 
 ### Using Docker
@@ -504,16 +469,16 @@ make clean
 
 ```bash
 # Run tests
-docker-compose run --rm runner
+docker compose run --rm runner
 
 # Run with coverage
-docker-compose run --rm runner composer coverage
+docker compose run --rm runner composer coverage
 
 # Interactive shell
-docker-compose run --rm runner bash
+docker compose run --rm runner bash
 
 # Custom command
-docker-compose run --rm runner vendor/bin/pest --filter=FirecrawlClient
+docker compose run --rm runner vendor/bin/pest --filter=FirecrawlClient
 ```
 
 ### Local Testing (PHP 8.3+ Required)
@@ -556,11 +521,11 @@ composer analyse              # Static analysis with PHPStan
 You can also use Docker to run these commands in a consistent environment:
 
 ```bash
-docker-compose run --rm runner composer test
-docker-compose run --rm runner composer coverage
-docker-compose run --rm runner composer type-coverage
-docker-compose run --rm runner composer analyse
-docker-compose run --rm runner composer format
+docker compose run --rm runner composer test
+docker compose run --rm runner composer coverage
+docker compose run --rm runner composer type-coverage
+docker compose run --rm runner composer analyse
+docker compose run --rm runner composer format
 ```
 
 Or use the shorter Makefile commands:
