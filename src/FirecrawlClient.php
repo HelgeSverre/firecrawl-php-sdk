@@ -60,7 +60,7 @@ final class FirecrawlClient
                 throw new ValidationException('API key is required.');
             }
 
-            if ($apiUrl === null || trim($apiUrl) === '') {
+            if (trim($apiUrl) === '') {
                 throw new ValidationException('API URL is required.');
             }
 
@@ -486,6 +486,8 @@ final class FirecrawlClient
 
     /**
      * Wait for an extract job to complete.
+     *
+     * @return array<string, mixed>
      *
      * @throws TimeoutException
      */

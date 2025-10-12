@@ -19,6 +19,7 @@ final readonly class DocumentMetadata
         public ?string $description = null,
         public ?string $url = null,
         public ?string $language = null,
+        /** @var string|array<string>|null */
         public string|array|null $keywords = null,
         public ?string $robots = null,
         public ?string $ogTitle = null,
@@ -28,6 +29,7 @@ final readonly class DocumentMetadata
         public ?string $ogAudio = null,
         public ?string $ogDeterminer = null,
         public ?string $ogLocale = null,
+        /** @var array<string>|null */
         public ?array $ogLocaleAlternate = null,
         public ?string $ogSiteName = null,
         public ?string $ogVideo = null,
