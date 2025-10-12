@@ -41,6 +41,7 @@ This project adheres to a code of conduct. By participating, you are expected to
 ### Installation
 
 1. **Install dependencies**:
+
    ```bash
    composer install
    ```
@@ -78,6 +79,7 @@ docker compose run --rm runner composer analyse
 ## Making Changes
 
 1. **Create a new branch** for your feature or bug fix:
+
    ```bash
    git checkout -b feature/your-feature-name
    # or
@@ -117,6 +119,7 @@ vendor/bin/pest tests/Unit/FirecrawlClientTest.php
 - Use Pest's syntax for clarity
 
 Example:
+
 ```php
 it('can scrape a URL with options', function () {
     // Arrange
@@ -138,6 +141,7 @@ We maintain high code quality standards. Before submitting your PR, please ensur
 ### 1. Code Style (PSR-12)
 
 Format your code using Laravel Pint:
+
 ```bash
 composer format
 ```
@@ -145,6 +149,7 @@ composer format
 ### 2. Static Analysis (PHPStan)
 
 Run PHPStan to catch potential issues:
+
 ```bash
 composer analyse
 ```
@@ -154,6 +159,7 @@ All code must pass PHPStan level 6 with no errors.
 ### 3. Type Coverage
 
 Check type coverage:
+
 ```bash
 composer type-coverage
 ```
@@ -163,6 +169,7 @@ Aim for high type coverage by adding proper type hints.
 ## Submitting Changes
 
 1. **Commit your changes** with clear, descriptive messages:
+
    ```bash
    git commit -m "feat: add support for new API endpoint"
    ```
@@ -177,6 +184,7 @@ Aim for high type coverage by adding proper type hints.
    - `chore:` - Maintenance tasks
 
 2. **Push to your fork**:
+
    ```bash
    git push origin feature/your-feature-name
    ```
@@ -270,6 +278,7 @@ final readonly class ScrapeOptions
 ## Questions?
 
 If you have questions about contributing, feel free to:
+
 - Open an issue for discussion
 - Check existing issues and PRs
 - Contact the maintainers
