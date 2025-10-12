@@ -1,0 +1,69 @@
+{
+  "name": "helgesverre/firecrawl-php-sdk",
+  "description": "PHP SDK for Firecrawl API - Web scraping and crawling service",
+  "version": "1.0.0",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "firecrawl",
+    "web-scraping",
+    "crawler",
+    "scraper",
+    "api",
+    "sdk"
+  ],
+  "authors": [
+    {
+      "name": "Helge Sverre",
+      "email": "helge.sverre@gmail.com",
+      "homepage": "https://helgesver.re"
+    }
+  ],
+  "homepage": "https://github.com/helgesverre/firecrawl-php-sdk",
+  "support": {
+    "issues": "https://github.com/helgesverre/firecrawl-php-sdk/issues",
+    "source": "https://github.com/helgesverre/firecrawl-php-sdk"
+  },
+  "require": {
+    "php": "^8.3",
+    "ext-json": "*",
+    "guzzlehttp/guzzle": "^7.8",
+    "laravel/pint": "^1.25"
+  },
+  "require-dev": {
+    "mockery/mockery": "^1.6",
+    "pestphp/pest": "^v4.1.2",
+    "pestphp/pest-plugin-type-coverage": "^v4.0.2",
+    "phpstan/phpstan": "^2.1.31",
+    "spatie/ray": "^1.42",
+    "symfony/var-dumper": "^7.0",
+    "vlucas/phpdotenv": "^5.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "HelgeSverre\\Firecrawl\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "HelgeSverre\\Firecrawl\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "format": "vendor/bin/pint --config pint.json src tests",
+    "test": "vendor/bin/pest tests --no-coverage",
+    "coverage": "vendor/bin/pest --coverage --coverage-html coverage --coverage-text=coverage/coverage.txt",
+    "type-coverage": "vendor/bin/pest --type-coverage",
+    "analyse": "phpstan analyse"
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "pestphp/pest-plugin": true,
+      "php-http/discovery": true
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
